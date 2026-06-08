@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="fr">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Devine l'image ! 🎬</title>
+        <link rel="stylesheet" href="style.css" />
+    </head>
+    <body>
+        <!-- Écran d'accueil -->
+        <div id="home-screen" class="screen active">
+            <div class="container">
+                <div class="logo">
+                    <svg width="60" height="60" viewBox="0 0 60 60" fill="none">
+                        <circle
+                            cx="30"
+                            cy="30"
+                            r="28"
+                            stroke="url(#logoGrad)"
+                            stroke-width="3"
+                            fill="none"
+                        />
+                        <polygon
+                            points="24,18 24,42 44,30"
+                            fill="url(#logoGrad)"
+                        />
+                        <defs>
+                            <linearGradient
+                                id="logoGrad"
+                                x1="0%"
+                                y1="0%"
+                                x2="100%"
+                                y2="100%"
+                            >
+                                <stop offset="0%" style="stop-color: #667eea" />
+                                <stop
+                                    offset="100%"
+                                    style="stop-color: #f5576c"
+                                />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <h1 class="title">Devine l'image</h1>
+                <p class="subtitle">
+                    Trouve le film, la série ou le Disney à partir d'un indice
+                    visuel
+                </p>
+
+                <div class="settings-card">
+                    <div class="settings-label">Nombre de questions</div>
+                    <div class="count-slider">
+                        <button class="count-btn" onclick="setQuestionCount(5)">
+                            5
+                        </button>
+                        <button
+                            class="count-btn"
+                            onclick="setQuestionCount(10)"
+                        >
+                            10
+                        </button>
+                        <button
+                            class="count-btn active"
+                            onclick="setQuestionCount(15)"
+                        >
+                            15
+                        </button>
+                        <button
+                            class="count-btn"
+                            onclick="setQuestionCount(20)"
+                        >
+                            20
+                        </button>
+                        <button
+                            class="count-btn"
+                            onclick="setQuestionCount(30)"
+                        >
+                            30
+                        </button>
+                        <button
+                            class="count-btn"
+                            onclick="setQuestionCount(50)"
+                        >
+                            50
+                        </button>
+                    </div>
+                </div>
+
+                <div class="categories">
+                    <button
+                        class="btn-category disney"
+                        onclick="startGame('disney')"
+                    >
+                        <span class="cat-icon">
+                            <svg
+                                width="28"
+                                height="28"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                            >
+                                <path
+                                    d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"
+                                />
+                                <rect x="9" y="9" width="2" height="2" />
+                                <rect x="13" y="9" width="2" height="2" />
+                            </svg>
+                        </span>
+                        <span class="cat-text">
+                            <span class="cat-name">Disney</span>
+                            <span class="cat-count">50 questions</span>
+                        </span>
+                    </button>
+                    <button
+                        class="btn-category films"
+                        onclick="startGame('films')"
+                    >
+                        <span class="cat-icon">
+                            <svg
+                                width="28"
+                                height="28"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                            >
+                                <rect
+                                    x="2"
+                                    y="4"
+                                    width="20"
+                                    height="16"
+                                    rx="2"
+                                />
+                                <path d="M2 8h20M2 12h20M6 4v16M10 4v16" />
+                            </svg>
+                        </span>
+                        <span class="cat-text">
+                            <span class="cat-name">Films</span>
+                            <span class="cat-count">50 questions</span>
+                        </span>
+                    </button>
+                    <button
+                        class="btn-category series"
+                        onclick="startGame('series')"
+                    >
+                        <span class="cat-icon">
+                            <svg
+                                width="28"
+                                height="28"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                            >
+                                <rect
+                                    x="2"
+                                    y="5"
+                                    width="20"
+                                    height="14"
+                                    rx="2"
+                                />
+                                <path d="M12 19v3M7 22h10" />
+                                <polygon points="10,9 10,15 15,12" />
+                            </svg>
+                        </span>
+                        <span class="cat-text">
+                            <span class="cat-name">Séries</span>
+                            <span class="cat-count">50 questions</span>
+                        </span>
+                    </button>
+                    <button class="btn-category all" onclick="startGame('all')">
+                        <span class="cat-icon">
+                            <svg
+                                width="28"
+                                height="28"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                            >
+                                <circle cx="12" cy="12" r="10" />
+                                <path
+                                    d="M12 2a14 14 0 0 1 0 20M12 2a14 14 0 0 0 0 20M2 12h20"
+                                />
+                            </svg>
+                        </span>
+                        <span class="cat-text">
+                            <span class="cat-name">Toutes catégories</span>
+                            <span class="cat-count">150 questions</span>
+                        </span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Écran de jeu -->
+        <div id="game-screen" class="screen">
+            <div class="container">
+                <div class="game-header">
+                    <div class="score-display">
+                        <span id="current-score">0</span> /
+                        <span id="total-questions">0</span>
+                    </div>
+                    <div class="category-badge" id="category-badge"></div>
+                    <button class="btn-home" onclick="goHome()">🏠</button>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+                <div class="image-container">
+                    <img id="game-image" src="" alt="Devine cette image !" />
+                    <div class="image-overlay" id="image-overlay">
+                        <span>🔍</span>
+                    </div>
+                </div>
+                <div class="choices" id="choices"></div>
+                <div class="feedback" id="feedback"></div>
+            </div>
+        </div>
+
+        <!-- Écran de résultats -->
+        <div id="result-screen" class="screen">
+            <div class="container">
+                <div class="result-content">
+                    <div class="result-emoji" id="result-emoji"></div>
+                    <h2 id="result-title"></h2>
+                    <p class="result-score" id="result-score"></p>
+                    <div class="result-actions">
+                        <button class="btn-retry" onclick="retryGame()">
+                            🔄 Rejouer
+                        </button>
+                        <button class="btn-home-result" onclick="goHome()">
+                            🏠 Accueil
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script src="script.js"></script>
+    </body>
+</html>
